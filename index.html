@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עלונית — עלוני השבת, מוכנים להדפסה</title>
+<meta name="description" content="תוכנת ווינדוס חופשית שמביאה את עלוני השבת למחשב בבית הכנסת, מציגה אותם ומדפיסה. בלי הרשמה, בלי שרת, בלי תשלום.">
+<style>
+  :root{
+    --paper:#faf7f2; --surface:#fff; --ink:#1c1a17; --soft:#6b6459;
+    --line:#e3dcd0; --accent:#1f4b5f; --accent-soft:#e8f0f3; --warn:#8a5a12;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.75 "Segoe UI",Arial,sans-serif;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 20px}
+  a{color:var(--accent)}
+
+  header{background:var(--surface); border-bottom:1px solid var(--line); padding:54px 0 46px}
+  h1{margin:0; font-size:46px; letter-spacing:-.5px}
+  .tag{margin:12px 0 0; font-size:21px; color:var(--soft)}
+
+  .cta{margin-top:30px; display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .btn{
+    display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+    padding:15px 34px; border-radius:7px; font-size:19px; font-weight:600;
+  }
+  .btn:hover{opacity:.9}
+  .btn-quiet{background:transparent; color:var(--accent); border:1px solid var(--line);
+             font-weight:400; font-size:16px; padding:14px 22px}
+  .fine{color:var(--soft); font-size:14px; margin-top:12px}
+
+  section{padding:52px 0; border-bottom:1px solid var(--line)}
+  h2{font-size:27px; margin:0 0 10px}
+  .lede{color:var(--soft); margin:0 0 28px; font-size:17px}
+
+  .shot{margin:40px 0 0; text-align:center}
+  .shot img{max-width:100%; border:1px solid var(--line); border-radius:10px;
+            box-shadow:0 2px 20px rgba(0,0,0,.07)}
+  .shot figcaption{color:var(--soft); font-size:14px; margin-top:12px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:18px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:22px}
+  .card h3{margin:0 0 7px; font-size:18px}
+  .card p{margin:0; color:var(--soft); font-size:15px}
+
+  ol.steps{counter-reset:s; list-style:none; padding:0; margin:0}
+  ol.steps li{counter-increment:s; position:relative; padding:0 46px 22px 0}
+  ol.steps li::before{
+    content:counter(s); position:absolute; right:0; top:1px;
+    width:30px; height:30px; border-radius:50%; background:var(--accent-soft);
+    color:var(--accent); font-weight:700; text-align:center; line-height:30px; font-size:15px;
+  }
+  ol.steps b{display:block}
+  ol.steps span{color:var(--soft); font-size:15px}
+
+  table{border-collapse:collapse; width:100%; font-size:15px}
+  th,td{text-align:right; padding:9px 0; border-bottom:1px solid var(--line)}
+  th{color:var(--soft); font-weight:600; width:180px}
+
+  .note{background:#fbf2e0; border:1px solid #efdfc0; border-radius:8px;
+        padding:16px 18px; color:var(--warn); font-size:15px}
+
+  footer{padding:36px 0 60px; color:var(--soft); font-size:14px}
+  footer p{margin:6px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>עלונית</h1>
+    <p class="tag">עלוני השבת מגיעים למחשב בבית הכנסת, ויוצאים מהמדפסת.</p>
+
+    <div class="cta">
+      <a class="btn" id="download" href="https://github.com/TZUR1221/alonit/releases/latest">הורדה לווינדוס</a>
+      <a class="btn btn-quiet" href="#how">איך זה עובד</a>
+    </div>
+    <p class="fine">חינם לגמרי · בלי הרשמה · ווינדוס 10 ו-11</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>מה היא עושה</h2>
+    <p class="lede">קובעים פעם אחת אילו עלונים רוצים — ומאותו רגע הם פשוט שם, כל שבוע מחדש.</p>
+
+    <figure class="shot">
+      <img src="app.png" alt="מסך עלונית: רשימת עלוני השבוע, תצוגה מקדימה של עלון, וסל ההדפסות">
+      <figcaption>המסך הראשי — עלוני פרשת השבוע, תצוגה מקדימה, וסל הדפסות</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>מה יש בה</h2>
+    <p class="lede">כל דבר כאן נולד מבעיה אמיתית בבית מדרש.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>מאות עלונים לבחירה</h3>
+        <p>רשימה מלאה של עלוני השבת שמתפרסמים ברשת. מסמנים את מה שרוצים — ורק הם יורדים.</p>
+      </div>
+      <div class="card">
+        <h3>סל הדפסות</h3>
+        <p>לכל עלון מספר עותקים משלו: עשרים מאחד, שניים מאחר. הסל מראה כמה עמודים ייצאו מהמדפסת לפני שלוחצים.</p>
+      </div>
+      <div class="card">
+        <h3>הדפסת עמודים נבחרים</h3>
+        <p>צריך רק את העמוד הראשון? כותבים ‎1 ומדפיסים עמוד אחד במקום שמונה. זה חוסך נייר וכסף אמיתיים.</p>
+      </div>
+      <div class="card">
+        <h3>תצוגה מקדימה</h3>
+        <p>רואים את העלון בתוך התוכנה לפני ההדפסה — בדיוק כפי שהוא ייצא.</p>
+      </div>
+      <div class="card">
+        <h3>מצב ציבורי נעול</h3>
+        <p>מסך מלא, בלי אפשרות לסגור, בלי גישה להגדרות. המחשב בבית המדרש עושה דבר אחד בלבד.</p>
+      </div>
+      <div class="card">
+        <h3>ניהול מאחורי סיסמה</h3>
+        <p>כל ההגדרות בתוך התוכנה עצמה, מוגנות בסיסמה שנקבעת בהתקנה. אין אתר ואין חשבון.</p>
+      </div>
+      <div class="card">
+        <h3>מזהה חסימת סינון</h3>
+        <p>כשהסינון חוסם כתובת, התוכנה אומרת זאת במפורש במקום להציג "שגיאה" ולשלוח אתכם לחפש תקלה שאינה קיימת.</p>
+      </div>
+      <div class="card">
+        <h3>מסמנת גיליון ישן</h3>
+        <p>עלון שטרם הוציא את גיליון השבוע מחזיר את הקודם. עלונית מזהה זאת, מסמנת, ולא מכניסה אותו לסל מעצמה.</p>
+      </div>
+      <div class="card">
+        <h3>בלי שרת ובלי איסוף מידע</h3>
+        <p>אין הרשמה, אין חשבון, ואין שום נתון שנשלח לשום מקום. העלונים וההגדרות נשמרים במחשב בלבד.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>איך מתחילים</h2>
+    <ol class="steps">
+      <li><b>מורידים ומתקינים</b><span>קובץ התקנה אחד. אין צורך להתקין שום דבר נוסף.</span></li>
+      <li><b>עוברים שלושה מסכים</b><span>סיסמת ניהול · אילו עלונים · איזו מדפסת. זהו.</span></li>
+      <li><b>משאירים את זה לעבוד</b><span>העלונים מתעדכנים לבד, וכל אחד ניגש, מסמן, ומדפיס.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>דרישות</h2>
+    <table>
+      <tr><th>מערכת הפעלה</th><td>ווינדוס 10 או 11, 64 ביט</td></tr>
+      <tr><th>רכיב נדרש</th><td>WebView2 — מגיע עם ווינדוס 11 ועם עדכוני אדג'</td></tr>
+      <tr><th>מדפסת</th><td>כל מדפסת שמותקנת במחשב. אין צורך בדרייבר מיוחד.</td></tr>
+      <tr><th>הרשאות</th><td>הרשאת מנהל להתקנה בלבד</td></tr>
+      <tr><th>מחיר</th><td>חינם</td></tr>
+    </table>
+
+    <p class="note" style="margin-top:26px">
+      העלונים הם יצירות של הכותבים והמוציאים לאור שלהם. עלונית מביאה אותם מהמקום שבו
+      הם מתפרסמים לציבור, כפי שהם, ואינה טוענת לבעלות עליהם.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>משהו לא עובד?</h2>
+    <p class="lede">אפשר לדווח כאן, וזה באמת נקרא.</p>
+    <a class="btn btn-quiet" href="https://github.com/TZUR1221/alonit/issues/new">דיווח על תקלה</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>עלונית — תוכנה חופשית לעלוני השבת.</p>
+    <p>השימוש בתוכנה כפוף ל<a href="https://github.com/TZUR1221/alonit/blob/main/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%9E%D7%95%D7%A9.txt">תנאי השימוש</a> המוצגים גם בהתקנה.</p>
+  </div>
+</footer>
+
+</body>
+</html>
